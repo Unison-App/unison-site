@@ -86,7 +86,8 @@ const schema = {
         <script is:inline>
           // Supabase falls back to the Site URL (this page) when an email link has no redirect:
           // hand the auth fragment to the page that understands it, before anything renders.
-          if (/(^|[#&])(access_token|error_code)=/.test(location.hash)) location.replace('/auth/confirm/' + location.hash);
+          if (/(^|[#&])(access_token|error_code)=/.test(location.hash))
+            location.replace((/(^|[#&])type=recovery(&|$)/.test(location.hash) ? '/auth/reset/' : '/auth/confirm/') + location.hash);
         </script>
       )
     }

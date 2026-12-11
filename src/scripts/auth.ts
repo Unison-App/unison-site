@@ -74,3 +74,25 @@ export function appIntent(session: CallbackSession, fallback: string): string {
   const query = new URLSearchParams({ ...session }).toString();
   return `intent://auth/callback?${query}#Intent;scheme=unison;package=${APP_PACKAGE};S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
 }
+
+export type PasswordResult = 'ok' | 'weak' | 'same' | 'expired' | 'failed';
+
+/** Sets a new password with the recovery session from the reset email. */
+export async function setPassword(accessToken: string, password: string): Promise<PasswordResult> {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      method: 'PUT',
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (res.ok) return 'ok';
+    if (res.status === 401 || res.status === 403) return 'expired';
+    const body = (await res.json().catch(() => ({}))) as { error_code?: string };
+    if (body.error_code === 'weak_password') return 'weak';
+    if (body.error_code === 'same_password') return 'same';
+    return 'failed';
+  } catch {
+    return 'failed';
+  }
+}
