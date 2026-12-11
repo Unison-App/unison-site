@@ -113,7 +113,7 @@ export const fr = {
     okTitle: 'Adresse confirmée.',
     okLead: (email: string) => (email ? `Le compte ${email} est prêt.` : 'Ton compte Unison est prêt.'),
     okAndroid: 'Ouvre Unison pour être connecté directement.',
-    okOther: 'Retourne dans Unison sur ton téléphone et connecte-toi avec ton e-mail et ton mot de passe.',
+    okOther: 'Retourne dans Unison, sur ton téléphone ou ton ordinateur, et connecte-toi avec ton e-mail et ton mot de passe.',
     open: 'Ouvrir Unison',
     noApp: 'Unison n’est pas installé ?',
     install: 'Télécharger l’application',

@@ -115,7 +115,7 @@ export const en: Dict = {
     okTitle: 'Email confirmed.',
     okLead: (email: string) => (email ? `The account ${email} is ready.` : 'Your Unison account is ready.'),
     okAndroid: 'Open Unison to be signed in right away.',
-    okOther: 'Go back to Unison on your phone and sign in with your email and password.',
+    okOther: 'Go back to Unison, on your phone or your computer, and sign in with your email and password.',
     open: 'Open Unison',
     noApp: 'Unison not installed?',
     install: 'Download the app',
