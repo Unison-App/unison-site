@@ -30,7 +30,9 @@ src/
   data/              covers.json (generated), wall.ts, release.ts (latest APK, fetched at build time)
   i18n/              fr.ts, en.ts, index.ts
   layouts/Base.astro head, SEO, JSON-LD, motion bootstrap
-  pages/             index.astro, en/index.astro, auth/confirm.astro, 404.astro
+  pages/             index.astro, en/index.astro, confidentialite.astro, en/privacy.astro,
+                     auth/confirm.astro, auth/reset.astro, 404.astro
+  data/privacy.ts    privacy policy text (GDPR), both languages; bump `updated` on any change
   scripts/motion.ts  all GSAP/Lenis code
   styles/global.css  design tokens
 public/.well-known/assetlinks.json   Android App Links (package fr.lulu.unison)
@@ -66,9 +68,14 @@ Grounded in the app icon (two interlocking rings, pink→violet and cyan→white
 
 - Type: **Bricolage Grotesque Variable** only (weight, width and optical size axes). No monospace labels, no
   ALL-CAPS eyebrows, no `→` glued to buttons.
+- Headlines (`.mega`, `.title`) are wide and heavy: weight 800, width 100%, tight tracking. The hero and the closing
+  call are two short lines, the second one sung (karaoke fill).
 - The memorable thing is the hero: a tilted 3D wall of album covers, and a headline that lights up word by word like
   the app's synced lyrics. Everything else stays quiet: left-aligned editorial sections, no card grids, no fade-up on
   every block.
+- Features read like lyrics: on desktop the list stays put while you scroll, the feature in view lights up and its demo
+  shows on the right. Each demo glows in the colour of the album it shows, computed at build time from the cover
+  (`src/data/tint.ts`), like the app tints the player from the artwork. Pick the album, never hand-pick the colour.
 - The rose→sky gradient is reserved for "in sync" moments (karaoke fill, the rings, sync progress). Never as a
   background wash.
 - Motion: one orchestrated page-load sequence; everything after that is user-driven (scroll scrub, press feedback).
@@ -86,20 +93,22 @@ Read the matching `SKILL.md` before working on that area:
 | `emil-design-eng` | buttons, hovers, transitions, micro-interactions |
 | `supabase` | anything touching `/auth/confirm` or the Supabase project (check the changelog and docs first; never rely on memory) |
 
-## Auth email landing (`/auth/confirm`)
+## Auth email pages (`/auth/confirm`, `/auth/reset`)
 
-- Supabase project ref `oyoweptpwkgniigkcdbh`. Free plan with the default SMTP: **email templates cannot be
-  customised**, so the confirmation email uses the default `{{ .ConfirmationURL }}`
-  (`https://<ref>.supabase.co/auth/v1/verify?token=…&type=signup&redirect_to=…`). Supabase verifies the token itself
-  and redirects to `redirect_to` (or the Site URL) with the session in the URL **fragment**
-  (`#access_token=…&refresh_token=…&expires_in=…&type=signup`) or an error (`#error=…&error_code=otp_expired&…`).
+- Supabase project ref `oyoweptpwkgniigkcdbh`, custom SMTP `unison@lthb.fr` (o2switch). Templates ("Confirm signup",
+  "Reset password") are bilingual and use `{{ .ConfirmationURL }}`: Supabase verifies the token itself and redirects
+  to `redirect_to` (or the Site URL) with the session in the URL **fragment**
+  (`#access_token=…&refresh_token=…&expires_in=…&type=signup|recovery`) or an error (`#error=…&error_code=otp_expired&…`).
 - Auth settings: Site URL `https://unison.lthb.fr`, redirect allow-list `https://unison.lthb.fr/auth/**`.
-  The home page forwards any auth fragment to `/auth/confirm`, so links that fall back to the Site URL still land
-  on the right page.
-- `/auth/confirm` never stores the tokens. On Android it offers "Open Unison", a `unison://auth/callback#…`
-  link that hands the fragment to the app, which signs the user in. The same page is the App Link target
-  (`assetlinks.json`), so the app may open directly.
+  The home page forwards any auth fragment to `/auth/confirm/` (or `/auth/reset/` for `type=recovery`), so links
+  that fall back to the Site URL still land on the right page.
+- `/auth/confirm/` never stores the tokens. On Android it offers "Open Unison", a package-targeted
+  `intent://auth/callback?…` that hands the session to the app, which signs the user in. The same page is the
+  App Link target (`assetlinks.json`), so the app may open directly.
+- `/auth/reset/` sets a new password with `PUT /auth/v1/user` using the recovery session, kept in memory only.
 - Never log or send the fragment anywhere; clear it from the address bar with `history.replaceState` once read.
+- `/confidentialite/` and `/en/privacy/` are the privacy policy the app links to before sign-up. Keep them true to
+  what the app and the database actually do.
 
 ## Deploy (o2switch, behind Cloudflare)
 
