@@ -17,7 +17,7 @@ export const en: Dict = {
     langSwitch: 'FR',
   },
   hero: {
-    headline: 'The same song, at the same second, on every phone.',
+    headline: ['Same song.', 'Same second.'],
     lead: 'Unison is a music player for Android. Open your queue to your friends: they scan a QR code, and everyone listens at the same time, each on their own phone.',
     primary: 'Download for Android',
     secondary: 'Desktop version',
@@ -52,14 +52,26 @@ export const en: Dict = {
   features: {
     title: 'And everything you expect from a player.',
     items: [
-      { t: 'Offline', d: 'Download a track, an album or a whole playlist. It all plays in airplane mode, with the artwork and the lyrics.' },
-      { t: 'Your own files', d: 'MP3, FLAC, M4A, OGG: tick the folders on your phone and they join your library, without being copied.' },
-      { t: 'Several sources', d: 'YouTube Music by default, JioSaavn built in with AAC up to 320 kbps, or a source of your own added from its manifest.' },
-      { t: 'A Wrapped every month', d: 'Your minutes, artists and listening hours told as stories, with a quiz to send to your friends.' },
-      { t: 'Blind test', d: 'On any playlist, alone or in a session: everyone answers on their own phone, and the fastest score the most.' },
-      { t: 'Gapless playback', d: 'The next track gets ready while the current one plays. With a sleep timer, a Bass Booster and an automatic radio.' },
-      { t: 'Bring your library', d: 'A CSV export from another service is enough: favourites, playlists and followed artists move into Unison.' },
+      { k: 'offline', t: 'Offline', d: 'Download a track, an album or a whole playlist. It all plays in airplane mode, with the artwork and the lyrics.' },
+      { k: 'files', t: 'Your own files', d: 'MP3, FLAC, M4A, OGG: tick the folders on your phone and they join your library, without being copied.' },
+      { k: 'sources', t: 'Several sources', d: 'YouTube Music by default, JioSaavn built in with AAC up to 320 kbps, or a source of your own added from its manifest.' },
+      { k: 'wrapped', t: 'A Wrapped every month', d: 'Your minutes, artists and listening hours told as stories, with a quiz to send to your friends.' },
+      { k: 'blind', t: 'Blind test', d: 'On any playlist, alone or in a session: everyone answers on their own phone, and the fastest score the most.' },
+      { k: 'gapless', t: 'Gapless playback', d: 'The next track gets ready while the current one plays. With a sleep timer, a Bass Booster and an automatic radio.' },
+      { k: 'import', t: 'Bring your library', d: 'A CSV export from another service is enough: favourites, playlists and followed artists move into Unison.' },
     ],
+    demo: {
+      downloaded: 'Downloaded',
+      airplane: 'Airplane mode',
+      folder: 'Music',
+      source: 'Playback source',
+      minutes: 'minutes listened in November',
+      topArtist: 'Your top artist',
+      question: 'Which song is this?',
+      next: 'Up next',
+      sleep: 'Stops in 27 min',
+      found: 'found out of 214',
+    },
   },
   desktop: {
     title: 'On your computer too.',
@@ -68,7 +80,7 @@ export const en: Dict = {
     cta: 'See the code on GitHub',
   },
   download: {
-    title: 'Install Unison.',
+    headline: ['Ready?', 'Start the music.'],
     lead: 'Unison is not on the Play Store: you install it from its APK file, published on GitHub with every version.',
     steps: [
       'Download the APK.',

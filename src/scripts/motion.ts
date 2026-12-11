@@ -25,6 +25,8 @@ export function initMotion() {
     initWall();
     initTogether();
     initLyrics();
+    initFeatures();
+    initClosing();
     initAmbient();
     window.addEventListener('load', () => ScrollTrigger.refresh());
   });
@@ -127,6 +129,42 @@ function initLyrics() {
       stagger: 0.5,
       scrollTrigger: { trigger: '[data-karaoke-scrub]', start: 'top 75%', end: 'bottom 40%', scrub: 0.5 },
     });
+  });
+}
+
+/* Features: the one matching the scroll position lights up, and its demo shows. */
+function initFeatures() {
+  const track = document.querySelector<HTMLElement>('[data-features-track]');
+  if (!track) return;
+  const items = track.querySelectorAll<HTMLElement>('[data-feature]');
+  const slots = track.querySelectorAll<HTMLElement>('[data-slot]');
+  let current = 0;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 768px)', () => {
+    ScrollTrigger.create({
+      trigger: track,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => {
+        const i = Math.min(items.length - 1, Math.floor(self.progress * items.length));
+        if (i === current) return;
+        current = i;
+        items.forEach((el, j) => (el.dataset.on = String(j === i)));
+        slots.forEach((el, j) => (el.dataset.on = String(j === i)));
+      },
+    });
+  });
+}
+
+/* The closing headline is sung as it comes into view. */
+function initClosing() {
+  const words = document.querySelectorAll<HTMLElement>('[data-closing] .w');
+  if (!words.length) return;
+  gsap.to(words, {
+    '--p': '140%',
+    ease: 'none',
+    stagger: 0.5,
+    scrollTrigger: { trigger: '[data-closing]', start: 'top 80%', end: 'bottom 45%', scrub: 0.5 },
   });
 }
 

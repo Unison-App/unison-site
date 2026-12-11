@@ -9,13 +9,28 @@ interface Props {
 const { locale } = Astro.props;
 const d = t(locale).download;
 const release = await latestRelease();
+const [first, second] = d.headline;
 ---
 
-<section id="telecharger" class="py-28 md:py-36">
-  <div class="shell grid gap-16 md:grid-cols-12">
+<section id="telecharger" class="py-28 md:py-40">
+  <div class="shell">
+    <h2 class="mega text-[clamp(2.4rem,12vw,9.5rem)]" data-closing>
+      <span class="block">{first}</span>
+      <span class="karaoke block">
+        {
+          second.split(' ').map((w, i, all) => (
+            <>
+              <span class="w">{w}</span>
+              {i < all.length - 1 && ' '}
+            </>
+          ))
+        }
+      </span>
+    </h2>
+  </div>
+  <div class="shell mt-16 grid gap-16 md:mt-24 md:grid-cols-12">
     <div class="md:col-span-6">
-      <h2 class="title">{d.title}</h2>
-      <p class="lead mt-6">{d.lead}</p>
+      <p class="lead">{d.lead}</p>
       <ol class="mt-10 grid gap-5">
         {
           d.steps.map((s, i) => (

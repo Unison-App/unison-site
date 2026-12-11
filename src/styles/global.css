@@ -76,11 +76,21 @@ html.lenis body {
     letter-spacing: -0.008em;
     line-height: 0.92;
   }
+  /* Wide and heavy, set tight: the two-line headlines of the hero and the closing call. */
+  .mega {
+    font-weight: 800;
+    font-stretch: 100%;
+    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.045em;
+    line-height: 0.86;
+    text-wrap: nowrap;
+  }
   .title {
-    font-weight: 700;
-    font-stretch: 82%;
-    letter-spacing: -0.015em;
-    line-height: 0.95;
+    font-weight: 800;
+    font-stretch: 100%;
+    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
     font-size: clamp(2.6rem, 6.4vw, 5.6rem);
     text-wrap: balance;
   }

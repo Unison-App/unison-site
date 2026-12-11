@@ -15,7 +15,7 @@ export const fr = {
     langSwitch: 'EN',
   },
   hero: {
-    headline: 'La même musique, à la même seconde, sur tous les téléphones.',
+    headline: ['Même musique.', 'Même seconde.'],
     lead: "Unison est un lecteur de musique pour Android. Ouvre ta file d'attente à tes amis : ils scannent un QR code, et tout le monde écoute en même temps, chacun sur son téléphone.",
     primary: 'Télécharger pour Android',
     secondary: 'Version ordinateur',
@@ -50,14 +50,26 @@ export const fr = {
   features: {
     title: 'Et tout ce qu’on attend d’un lecteur.',
     items: [
-      { t: 'Hors ligne', d: 'Télécharge un titre, un album ou une playlist entière. Tout se lit en mode avion, avec la pochette et les paroles.' },
-      { t: 'Tes propres fichiers', d: 'MP3, FLAC, M4A, OGG : coche les dossiers de ton téléphone et ils rejoignent ta bibliothèque, sans copie.' },
-      { t: 'Plusieurs sources', d: 'YouTube Music par défaut, JioSaavn intégré en AAC jusqu’à 320 kb/s, ou une source à toi ajoutée depuis son manifeste.' },
-      { t: 'Un Wrapped chaque mois', d: 'Tes minutes, tes artistes et tes heures d’écoute racontés en stories, avec un quiz à envoyer à tes amis.' },
-      { t: 'Blind test', d: 'Sur n’importe quelle playlist, seul ou en session : chacun répond depuis son téléphone, les plus rapides marquent le plus.' },
-      { t: 'Lecture sans coupure', d: 'Le titre suivant se prépare pendant que l’autre joue. Avec un minuteur de sommeil, un Bass Booster et une radio automatique.' },
-      { t: 'Ta bibliothèque importée', d: 'Un export CSV d’un autre service suffit : favoris, playlists et artistes suivis arrivent dans Unison.' },
+      { k: 'offline', t: 'Hors ligne', d: 'Télécharge un titre, un album ou une playlist entière. Tout se lit en mode avion, avec la pochette et les paroles.' },
+      { k: 'files', t: 'Tes propres fichiers', d: 'MP3, FLAC, M4A, OGG : coche les dossiers de ton téléphone et ils rejoignent ta bibliothèque, sans copie.' },
+      { k: 'sources', t: 'Plusieurs sources', d: 'YouTube Music par défaut, JioSaavn intégré en AAC jusqu’à 320 kb/s, ou une source à toi ajoutée depuis son manifeste.' },
+      { k: 'wrapped', t: 'Un Wrapped chaque mois', d: 'Tes minutes, tes artistes et tes heures d’écoute racontés en stories, avec un quiz à envoyer à tes amis.' },
+      { k: 'blind', t: 'Blind test', d: 'Sur n’importe quelle playlist, seul ou en session : chacun répond depuis son téléphone, les plus rapides marquent le plus.' },
+      { k: 'gapless', t: 'Lecture sans coupure', d: 'Le titre suivant se prépare pendant que l’autre joue. Avec un minuteur de sommeil, un Bass Booster et une radio automatique.' },
+      { k: 'import', t: 'Ta bibliothèque importée', d: 'Un export CSV d’un autre service suffit : favoris, playlists et artistes suivis arrivent dans Unison.' },
     ],
+    demo: {
+      downloaded: 'Téléchargé',
+      airplane: 'Mode avion',
+      folder: 'Musique',
+      source: 'Source de lecture',
+      minutes: 'minutes écoutées en novembre',
+      topArtist: 'Ton artiste numéro un',
+      question: 'Quel est ce titre ?',
+      next: 'Ensuite',
+      sleep: 'Arrêt dans 27 min',
+      found: 'trouvés sur 214',
+    },
   },
   desktop: {
     title: 'Sur ton ordinateur aussi.',
@@ -66,7 +78,7 @@ export const fr = {
     cta: 'Voir le code sur GitHub',
   },
   download: {
-    title: 'Installer Unison.',
+    headline: ['Prêt ?', 'Lance la musique.'],
     lead: 'Unison n’est pas sur le Play Store : il s’installe depuis son fichier APK, publié sur GitHub à chaque version.',
     steps: [
       'Télécharge l’APK.',

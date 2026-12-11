@@ -66,9 +66,14 @@ Grounded in the app icon (two interlocking rings, pink→violet and cyan→white
 
 - Type: **Bricolage Grotesque Variable** only (weight, width and optical size axes). No monospace labels, no
   ALL-CAPS eyebrows, no `→` glued to buttons.
+- Headlines (`.mega`, `.title`) are wide and heavy: weight 800, width 100%, tight tracking. The hero and the closing
+  call are two short lines, the second one sung (karaoke fill).
 - The memorable thing is the hero: a tilted 3D wall of album covers, and a headline that lights up word by word like
   the app's synced lyrics. Everything else stays quiet: left-aligned editorial sections, no card grids, no fade-up on
   every block.
+- Features read like lyrics: on desktop the list stays put while you scroll, the feature in view lights up and its demo
+  shows on the right. Each demo glows in the colour of the album it shows, computed at build time from the cover
+  (`src/data/tint.ts`), like the app tints the player from the artwork. Pick the album, never hand-pick the colour.
 - The rose→sky gradient is reserved for "in sync" moments (karaoke fill, the rings, sync progress). Never as a
   background wash.
 - Motion: one orchestrated page-load sequence; everything after that is user-driven (scroll scrub, press feedback).
