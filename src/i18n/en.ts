@@ -1,0 +1,122 @@
+import type { Dict } from './fr';
+
+export const en: Dict = {
+  meta: {
+    title: 'Unison: listen to the same music, at the same instant, on several phones',
+    description:
+      'Unison is a free and open-source Android music player: a queue shared by QR code, millisecond sync, word-by-word lyrics and offline listening.',
+  },
+  nav: {
+    together: 'Together',
+    lyrics: 'Lyrics',
+    features: 'Features',
+    desktop: 'Desktop',
+    download: 'Download',
+    skip: 'Skip to content',
+    langLabel: 'Lire en français',
+    langSwitch: 'FR',
+  },
+  hero: {
+    headline: 'The same song, at the same second, on every phone.',
+    lead: 'Unison is a music player for Android. Open your queue to your friends: they scan a QR code, and everyone listens at the same time, each on their own phone.',
+    primary: 'Download for Android',
+    secondary: 'Desktop version',
+    note: 'Free and open source.',
+    wallPhones: 'phones',
+  },
+  together: {
+    title: 'One queue, many phones.',
+    lead: 'No speaker to pass around, no cable: everyone keeps their own phone and headphones, and the music starts at the same moment everywhere.',
+    steps: [
+      { t: 'Open the session', d: 'In the Together tab, Unison shows a QR code without stopping the music.' },
+      { t: 'Your friends scan it', d: 'They join from their own phone, on the same Wi-Fi or with no Wi-Fi at all.' },
+      { t: 'Everyone is in control', d: 'Add, reorder, skip, pause: the queue belongs to the group.' },
+    ],
+    gap: 'Gap',
+    nowPlaying: 'Now playing',
+    phones: ['Your phone', 'Léa', 'Sam'],
+    how: 'How it stays in sync',
+    howText:
+      'The phones compare their clocks, the way NTP does. Under 25 ms apart, nothing moves. Up to 150 ms, playback speeds up or slows down by 3% until it catches up, too little for the ear to notice. Beyond that, it jumps to the right spot.',
+    modes: [
+      { t: 'Same Wi-Fi', d: 'A direct connection between the phones on the network.' },
+      { t: 'No Wi-Fi', d: 'Bluetooth and Wi-Fi Direct, in the car or out in the wild.' },
+    ],
+  },
+  lyrics: {
+    title: 'Lyrics, word by word.',
+    lead: 'Each word lights up as it is sung. Unison asks several sources at once (Apple Music, NetEase, LRCLIB) and keeps the most precise. Lyrics of downloaded tracks work offline.',
+    lines: ['We put the same song', 'on three phones,', 'and for once', 'nobody is late.'],
+    caption: 'Lyrics written for this page.',
+  },
+  features: {
+    title: 'And everything you expect from a player.',
+    items: [
+      { t: 'Offline', d: 'Download a track, an album or a whole playlist. It all plays in airplane mode, with the artwork and the lyrics.' },
+      { t: 'Your own files', d: 'MP3, FLAC, M4A, OGG: tick the folders on your phone and they join your library, without being copied.' },
+      { t: 'Several sources', d: 'YouTube Music by default, JioSaavn built in with AAC up to 320 kbps, or a source of your own added from its manifest.' },
+      { t: 'A Wrapped every month', d: 'Your minutes, artists and listening hours told as stories, with a quiz to send to your friends.' },
+      { t: 'Blind test', d: 'On any playlist, alone or in a session: everyone answers on their own phone, and the fastest score the most.' },
+      { t: 'Gapless playback', d: 'The next track gets ready while the current one plays. With a sleep timer, a Bass Booster and an automatic radio.' },
+      { t: 'Bring your library', d: 'A CSV export from another service is enough: favourites, playlists and followed artists move into Unison.' },
+    ],
+  },
+  desktop: {
+    title: 'On your computer too.',
+    lead: 'Unison for Linux brings the same player: YouTube Music, word-by-word lyrics and shared listening. Scan its QR code with your phone to link the two.',
+    status: 'Still in development: for now, it is built from source.',
+    cta: 'See the code on GitHub',
+  },
+  download: {
+    title: 'Install Unison.',
+    lead: 'Unison is not on the Play Store: you install it from its APK file, published on GitHub with every version.',
+    steps: [
+      'Download the APK.',
+      'Open it on your phone. If Android asks, allow your browser to install apps.',
+      'Launch Unison. Later updates happen inside the app, checked against a SHA-256 fingerprint.',
+    ],
+    button: 'Download the APK',
+    version: (v: string) => `Version ${v}, Android 13 or newer`,
+    releases: 'All versions',
+    faqTitle: 'Questions',
+    faq: [
+      { q: 'Do my friends need Unison?', a: 'Yes, everyone needs the app to join a session. They do not need an account.' },
+      { q: 'Do I need an account?', a: 'No. An optional Unison account is coming, to find your library on both your phone and your computer.' },
+      { q: 'Does it work offline?', a: 'Downloaded tracks and your own files play with no network. A group session works without Wi-Fi, over Bluetooth and Wi-Fi Direct.' },
+      {
+        q: 'Is Unison related to YouTube?',
+        a: 'No. Unison is not affiliated with, nor endorsed by, YouTube or Google. It uses YouTube Music’s private API, which may change without notice and whose use may be contrary to YouTube’s terms. Downloads are meant for offline listening inside the app.',
+      },
+    ],
+  },
+  footer: {
+    tagline: 'Listen in unison.',
+    source: 'Source code',
+    license: 'GPL-3.0 licence',
+    top: 'Back to top',
+    made: 'Made by the Unison team.',
+  },
+  auth: {
+    title: 'Account confirmation, Unison',
+    checking: 'Checking the link…',
+    okTitle: 'Email confirmed.',
+    okLead: (email: string) => (email ? `The account ${email} is ready.` : 'Your Unison account is ready.'),
+    okAndroid: 'Open Unison to be signed in right away.',
+    okOther: 'Go back to Unison on your phone and sign in with your email and password.',
+    open: 'Open Unison',
+    noApp: 'Unison not installed?',
+    install: 'Download the app',
+    expiredTitle: 'This link has expired or was already used.',
+    expiredLead: 'In Unison, sign in with your email and password: if the address is already confirmed, it will work. Otherwise, create the account again to get a new link.',
+    errorTitle: 'Confirmation failed.',
+    errorLead: (msg: string) => `Supabase answered: “${msg}”. Try again from the latest email you received.`,
+    emptyTitle: 'Nothing to confirm here.',
+    emptyLead: 'This page opens from the confirmation link emailed after creating a Unison account.',
+    home: 'Go to the website',
+  },
+  notFound: {
+    title: 'This page does not exist.',
+    lead: 'The link may be out of date.',
+    back: 'Back to the home page',
+  },
+};

@@ -1,0 +1,25 @@
+---
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale).features;
+---
+
+<section id="fonctions" class="pt-16 pb-28 md:pt-12 md:pb-36">
+  <div class="shell">
+    <h2 class="title max-w-[16ch]">{d.title}</h2>
+    <dl class="mt-16">
+      {
+        d.items.map((item) => (
+          <div class="feature grid gap-2 border-t border-line py-7 md:grid-cols-12 md:gap-8 md:py-9">
+            <dt class="text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight font-bold [font-stretch:85%] md:col-span-5">{item.t}</dt>
+            <dd class="max-w-xl text-lg text-muted md:col-span-6 md:col-start-7">{item.d}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
